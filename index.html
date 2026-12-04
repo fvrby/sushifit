@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SushiFit</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f7fd6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fondo fijo + burbujas -->
+  <div class="sky" aria-hidden="true">
+    <i class="bubble" style="--s:64px; left:8%;  top:58%; --d:13s"></i>
+    <i class="bubble" style="--s:26px; left:22%; top:30%; --d:9s"></i>
+    <i class="bubble" style="--s:40px; left:78%; top:22%; --d:11s"></i>
+    <i class="bubble" style="--s:18px; left:66%; top:66%; --d:8s"></i>
+    <i class="bubble" style="--s:90px; left:84%; top:74%; --d:15s"></i>
+  </div>
+
+  <!-- Íconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9be6ff"/><stop offset=".55" stop-color="#2aa5ee"/><stop offset="1" stop-color="#0a6fc4"/>
+      </linearGradient>
+      <linearGradient id="g-glass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#cfeaff" stop-opacity=".35"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500l11-11"/></symbol>
+    <symbol id="i-capsule" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></g></symbol>
+    <symbol id="i-softgel" viewBox="0 0 24 24"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="9" ry="5.500"/><path d="M7 10.500c1.500-1.200 3.500-1.700 5.500-1.500"/></g></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><g transform="rotate(40 12 12)"><rect x="9" y="6" width="6" height="12" rx="2"/><path d="M12 18v4M9.500 3h5M12 3v3M9 10.500h6"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.600 4.300 6 7.400 6 10.600a6 6 0 0 1-12 0C6 10.400 8.400 7.300 12 3z"/></symbol>
+    <symbol id="i-shaker" viewBox="0 0 24 24"><path d="M8 9h8l-.8 12H8.800L8 9zM7 6h10v3H7zM10 3h4v3h-4zM9 14h6"/></symbol>
+    <symbol id="i-meal" viewBox="0 0 24 24"><path d="M7 3v18M4.500 3v5a2.500 2.500 0 0 0 5 0V3M17 21V3c-2 1.600-3 4.200-3 7.500V12h3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10.500 10 5 20 5c0 9-5 14-13 14M5 19c3-5 6.500-8 11-10"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="top">
+      <div class="logo" aria-label="SushiFit">
+        <span class="logo-orb"><svg class="ico"><use href="#i-leaf"/></svg></span>
+        <span class="logo-word">Sushi<b>Fit</b></span>
+      </div>
+    </header>
+
+    <!-- Resumen del día (solo en "Hoy") -->
+    <section class="hero" id="hero">
+      <h1 class="greet" id="greet"></h1>
+      <div class="datenav">
+        <button class="round" id="prev" aria-label="Día anterior"><svg class="ico"><use href="#i-left"/></svg></button>
+        <button class="datelabel" id="datelabel" title="Volver a hoy"></button>
+        <button class="round" id="next" aria-label="Día siguiente"><svg class="ico"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="orbs">
+        <figure>
+          <div class="orb orb--lime" id="orb-meds"><i class="liquid"></i><span class="orb-text"><b></b><small></small></span></div>
+          <figcaption>Remedios</figcaption>
+        </figure>
+        <figure>
+          <div class="orb orb--sun" id="orb-food"><i class="liquid"></i><span class="orb-text"><b></b><small></small></span></div>
+          <figcaption>Comidas</figcaption>
+        </figure>
+        <figure>
+          <button class="orb orb--aqua" id="orb-water" aria-label="Sumar un vaso de agua"><i class="liquid"></i><span class="orb-text"><b></b><small></small></span></button>
+          <figcaption>Agua</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <main id="view"></main>
+  </div>
+
+  <nav class="dock" aria-label="Secciones">
+    <button data-tab="hoy"><svg class="ico"><use href="#i-sun"/></svg><span>Hoy</span></button>
+    <button data-tab="remedios"><svg class="ico"><use href="#i-capsule"/></svg><span>Remedios</span></button>
+    <button data-tab="pauta"><svg class="ico"><use href="#i-leaf"/></svg><span>Pauta</span></button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

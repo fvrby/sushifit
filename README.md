@@ -1,0 +1,11 @@
+# SushiFit
+
+Remedios del día, dosis semanales, pauta de alimentación y agua.
+
+Web estática (HTML + CSS + JS, sin dependencias ni build). Las marcas se guardan en el navegador de cada dispositivo (`localStorage`).
+
+- `data.js` — remedios, dosis y pauta. Es el único archivo que hay que tocar cuando cambia el tratamiento.
+- `app.js` — lógica.
+- `styles.css` — estilo Frutiger Aero.
+
+Para verla en local: `python -m http.server 5173` y abrir http://localhost:5173
