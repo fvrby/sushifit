@@ -9,3 +9,5 @@ Web estática (HTML + CSS + JS, sin dependencias ni build). Las marcas se guarda
 - `styles.css` — estilo Frutiger Aero.
 
 Para verla en local: `python -m http.server 5173` y abrir http://localhost:5173
+
+Al publicar cambios en `app.js`, `data.js` o `styles.css`, subir el número `?v=` de `index.html` para que los celulares no se queden con la versión anterior en caché.
