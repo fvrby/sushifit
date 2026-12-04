@@ -374,3 +374,122 @@ span.check { box-shadow: inset 0 -3px 6px rgba(10, 70, 0, .3); opacity: .8; }
   .dock button { font-size: 11.500px; }
   .week { grid-template-columns: 28px repeat(7, 1fr); gap: 8px 2px; padding-inline: 6px; }
 }
+
+/* ───────── Opciones tipo píldora (sitio, apetito, molestias) ───────── */
+.sub { padding: 2px 14px 10px; border-top: 1px solid rgba(255,255,255,.7); }
+.sub .hint { margin-top: 8px; }
+.picks { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 12px; }
+.pick {
+  padding: 7px 12px; border-radius: 16px; font-size: 14px; font-weight: 600; color: var(--ink);
+  background: var(--gel-silver); border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 1px 4px rgba(0, 50, 110, .25), inset 0 1px 0 #fff;
+}
+.pick.is-on {
+  color: #fff; text-shadow: 0 1px 1px rgba(0, 50, 110, .6); background: var(--gel-aqua);
+  box-shadow: 0 2px 6px rgba(0, 60, 130, .4), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.picks--static { margin: 2px 0; }
+.picks--static .pick { cursor: default; }
+.feel textarea {
+  display: block; width: 100%; min-height: 58px; margin-top: 6px; padding: 8px 10px; resize: vertical;
+  border-radius: 12px; font: inherit; font-size: 15px; color: var(--ink);
+  background: linear-gradient(180deg, #e6f1f9, #fff); border: 1px solid rgba(120, 165, 200, .8);
+  box-shadow: inset 0 1px 2px rgba(0, 40, 90, .22);
+}
+.mini-note { margin-top: 8px; font-size: 12.500px; color: var(--ink-soft); }
+.body > p + .actions, .body > p + p { margin-top: 10px; }
+.body p { font-size: 14.500px; line-height: 1.4; }
+
+/* ───────── Remedios: ajustes y stock ───────── */
+.btn--silver { background: var(--gel-silver); color: var(--ink); text-shadow: 0 1px 0 #fff; box-shadow: 0 2px 5px rgba(0, 50, 110, .28), inset 0 1px 0 #fff; }
+label.btn { display: inline-block; cursor: pointer; }
+.med-meta { align-items: flex-end; }
+.med-actions { display: inline-flex; gap: 8px; margin-left: auto; }
+.med-form {
+  display: grid; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 14px;
+  background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 3px rgba(0, 40, 90, .15);
+}
+.field input[type="number"] { width: 86px; }
+.field input[type="text"] { width: 136px; }
+.field--col { display: grid; gap: 3px; font-size: 13px; color: var(--ink-soft); }
+.field--col input { width: 100%; min-width: 0; }
+.stockline.is-low { color: #b24a00; font-weight: 700; }
+.tile--rose .ico, .mini--rose .ico { stroke-width: 2.200; }
+.mini--rose { --c1: #ffc2d2; --c2: #f4628b; }
+
+/* ───────── Progreso ───────── */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 12px 2px; text-align: center; }
+.stats b { display: block; font-size: 20px; font-weight: 700; line-height: 1.15; }
+.stats small { font-size: 12.500px; color: var(--ink-soft); }
+
+.chart { display: block; width: 100%; height: auto; padding: 8px 6px 0; overflow: visible; }
+.chart text { font: 600 10.500px var(--font); fill: var(--ink-soft); }
+.chart .grid { stroke: rgba(10, 54, 87, .16); stroke-width: 1; }
+.chart .area { fill: url(#g-area); }
+.chart .line { fill: none; stroke: #0d7fd6; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .hit { fill: transparent; }
+.chart .dot { fill: #fff; stroke: #0d7fd6; stroke-width: 2.500; }
+.chart .pt { cursor: pointer; outline: none; }
+.chart .pt .lbl { opacity: 0; fill: var(--ink); font-size: 11.500px; font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 3px; transition: opacity .15s; }
+.chart .pt.is-last .lbl, .chart .pt:hover .lbl, .chart .pt:focus .lbl { opacity: 1; }
+.chart .pt:hover .dot, .chart .pt:focus .dot { fill: #0d7fd6; }
+.chart .pt:not(.is-last):hover ~ .is-last .lbl, .chart .pt:not(.is-last):focus ~ .is-last .lbl { opacity: 0; }
+
+.pesoform { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; align-items: end; padding: 12px 14px 14px; }
+.pesoform .btn { grid-column: 1 / -1; padding: 10px; font-size: 15px; }
+.rangoform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.rangoform .btn { padding: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.tabla { width: 100%; border-collapse: collapse; font-size: 14.500px; }
+.tabla th { font-size: 12.500px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .4px; }
+.tabla th, .tabla td { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgba(10, 70, 130, .13); }
+.tabla .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla--pad { border-top: 1px solid rgba(255,255,255,.7); }
+.tabla--pad th:first-child, .tabla--pad td:first-child { padding-left: 16px; }
+.tabla--pad th:last-child, .tabla--pad td:last-child { padding-right: 12px; }
+.x {
+  width: 28px; height: 28px; border-radius: 50%; padding: 0; font-size: 18px; line-height: 1; color: var(--ink-soft);
+  background: var(--gel-silver); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 1px 3px rgba(0, 50, 110, .25);
+}
+
+/* ───────── Resumen para la doctora ───────── */
+.informe { padding: 16px 16px 14px; background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.74)); }
+.informe-head h2 { font-size: 21px; font-weight: 700; }
+.informe-head p { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+.informe section { margin-top: 16px; }
+.informe h3 { font-size: 15.500px; font-weight: 700; padding-bottom: 4px; margin-bottom: 4px; border-bottom: 2px solid rgba(13, 127, 214, .45); }
+.informe h4 { font-size: 13px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .4px; margin: 10px 0 2px; }
+.informe p { font-size: 14.500px; margin-top: 6px; line-height: 1.4; }
+.informe .tabla td small { font-size: 13px; color: var(--ink-soft); }
+.notas li { font-size: 14.500px; padding: 4px 0; line-height: 1.4; overflow-wrap: anywhere; }
+.informe-pie { font-size: 12px; color: var(--ink-soft); margin-top: 16px; }
+
+/* ───────── Aviso breve ───────── */
+.toast {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 20; transform: translate(-50%, 12px);
+  padding: 9px 18px; border-radius: 20px; font-size: 14.500px; font-weight: 700; color: #fff; white-space: nowrap; pointer-events: none;
+  text-shadow: 0 1px 1px rgba(20, 80, 0, .65); background: var(--gel-lime); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 6px 18px rgba(0, 50, 0, .35), inset 0 1px 0 rgba(255,255,255,.8);
+  opacity: 0; transition: opacity .2s, transform .2s;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Cinco pestañas: un poco más compactas en pantallas angostas */
+.dock { gap: 2px; }
+@media (max-width: 430px) {
+  .dock button { font-size: 11.500px; padding-inline: 2px; }
+  .dock .ico { width: 20px; height: 20px; }
+}
+
+/* ───────── Impresión: solo el informe, en papel blanco ───────── */
+@media print {
+  .sky, .dock, .top, .hero, .noprint, .toast { display: none !important; }
+  html, body { background: #fff !important; }
+  .app { max-width: none; padding: 0; }
+  .glass, .informe { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .informe { color: #000; padding: 0; }
+  .informe h3 { border-bottom-color: #999; }
+  .informe section { break-inside: avoid; }
+}

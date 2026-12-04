@@ -7,6 +7,11 @@ window.SUSHIFIT = {
   /* Vasos de 250 ml para llegar a ~2 litros (indicación 6 de la pauta) */
   agua: { vasos: 8, mlPorVaso: 250 },
 
+  /* Bitácora: lugares de aplicación y lo que se puede anotar de cada día. */
+  sitios: ['Abdomen izq.', 'Abdomen der.', 'Muslo izq.', 'Muslo der.', 'Brazo izq.', 'Brazo der.'],
+  apetitos: ['Poco', 'Normal', 'Mucho'],
+  sintomas: ['Náuseas', 'Vómitos', 'Acidez', 'Estreñimiento', 'Diarrea', 'Dolor de cabeza', 'Cansancio', 'Mareo'],
+
   /* Momentos del día, en orden. Los que tienen comida salen de la pauta. */
   momentos: [
     { id: 'manana',    nombre: 'Mañana',           hora: 'Al despertar' },
@@ -23,48 +28,50 @@ window.SUSHIFIT = {
   /* Remedios.
      frecuencia: 'diaria' | 'semanal'
      meses: duración indicada (null = permanente)
-     inicio: fecha en que lo empezaste (null = todavía no lo empiezas). Se puede cambiar en la app. */
+     inicio: fecha en que lo empezaste (null = todavía no lo empiezas). Se puede cambiar en la app.
+     porToma / unidad: cuánto se gasta en cada toma, para llevar el stock.
+     bitacora: al marcarlo se anota dónde fue la aplicación y con qué dosis. */
   remedios: [
     { id: 'wegovy', grupo: 'receta', nombre: 'Wegovy', dosis: '0,25 mg', toma: '1 aplicación',
       indicacion: '1 aplicación a la semana', frecuencia: 'semanal', meses: null,
-      icono: 'pen', color: 'teal', inicio: '2026-12-02' },
+      icono: 'pen', color: 'teal', porToma: 1, unidad: 'dosis', bitacora: true, inicio: '2026-12-02' },
 
     { id: 'glafornil', grupo: 'receta', nombre: 'Glafornil XR', dosis: '750 mg', toma: '1 comprimido',
       indicacion: '1 comprimido en el desayuno y en la cena', frecuencia: 'diaria', momentos: ['desayuno', 'once'],
-      meses: null, icono: 'tablet', color: 'aqua', inicio: null },
+      meses: null, icono: 'tablet', color: 'aqua', porToma: 1, unidad: 'comprimidos', inicio: null },
 
     { id: 'rumada', grupo: 'receta', nombre: 'Rumada', dosis: '10/10 mg', toma: '1 tableta',
       indicacion: '1 tableta en la noche', frecuencia: 'diaria', momentos: ['noche'],
-      meses: 3, icono: 'tablet', color: 'aqua', inicio: '2026-12-04' },
+      meses: 3, icono: 'tablet', color: 'aqua', porToma: 1, unidad: 'tabletas', inicio: '2026-12-04' },
 
     { id: 'vitd', grupo: 'receta', nombre: 'Vitamina D', dosis: '50.000 UI', toma: '1 cápsula',
       indicacion: '1 cápsula a la semana', frecuencia: 'semanal', meses: 3,
-      icono: 'softgel', color: 'sun', inicio: '2026-12-04' },
+      icono: 'softgel', color: 'sun', porToma: 1, unidad: 'cápsulas', inicio: '2026-12-04' },
 
     { id: 'heptamagnesio', grupo: 'receta', nombre: 'Heptamagnesio', dosis: '', toma: '2 cápsulas',
       indicacion: '2 cápsulas en la noche', frecuencia: 'diaria', momentos: ['noche'],
-      meses: 3, icono: 'capsule', color: 'aqua', inicio: null },
+      meses: 3, icono: 'capsule', color: 'aqua', porToma: 2, unidad: 'cápsulas', inicio: null },
 
     { id: 'biotic', grupo: 'receta', nombre: 'Biotic', dosis: '', toma: '2 cápsulas',
       indicacion: '2 cápsulas en la mañana', frecuencia: 'diaria', momentos: ['manana'],
-      meses: 1, icono: 'capsule', color: 'lime', inicio: null },
+      meses: 1, icono: 'capsule', color: 'lime', porToma: 2, unidad: 'cápsulas', inicio: null },
 
     { id: 'cardo', grupo: 'receta', nombre: 'Cardo mariano', dosis: '', toma: '2 cápsulas',
       indicacion: '2 cápsulas en la mañana', frecuencia: 'diaria', momentos: ['manana'],
-      meses: 3, icono: 'capsule', color: 'lime', inicio: '2026-12-04' },
+      meses: 3, icono: 'capsule', color: 'lime', porToma: 2, unidad: 'cápsulas', inicio: '2026-12-04' },
 
     { id: 'clorofila', grupo: 'receta', nombre: 'Clorofila', dosis: '', toma: '15 ml',
       indicacion: '15 ml en la mañana', frecuencia: 'diaria', momentos: ['manana'],
-      meses: 1, icono: 'drop', color: 'lime', inicio: '2026-12-04' },
+      meses: 1, icono: 'drop', color: 'lime', porToma: 15, unidad: 'ml', inicio: '2026-12-04' },
 
     /* Suplementos que ya tomabas. El momento del día lo puedes cambiar en la app. */
     { id: 'omega3', grupo: 'propio', nombre: 'Omega 3', dosis: '', toma: '',
       indicacion: 'Todos los días', frecuencia: 'diaria', momentos: ['desayuno'],
-      meses: null, icono: 'softgel', color: 'sun', inicio: '2026-12-02' },
+      meses: null, icono: 'softgel', color: 'sun', porToma: 1, unidad: 'cápsulas', inicio: '2026-12-02' },
 
     { id: 'multi', grupo: 'propio', nombre: 'Multivitamínico', dosis: '', toma: '',
       indicacion: 'Todos los días', frecuencia: 'diaria', momentos: ['desayuno'],
-      meses: null, icono: 'tablet', color: 'sun', inicio: '2026-12-02' },
+      meses: null, icono: 'tablet', color: 'sun', porToma: 1, unidad: 'comprimidos', inicio: '2026-12-02' },
 
     { id: 'proteina', grupo: 'propio', nombre: 'Proteína', dosis: '', toma: '',
       indicacion: 'Todos los días', frecuencia: 'diaria', momentos: ['libre'],
