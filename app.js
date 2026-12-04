@@ -69,11 +69,12 @@
     };
   };
 
-  const cuenta = d => {
+  const cuenta = (d, conSemanales = true) => {
     let rh = 0, rt = 0, ch = 0, ct = 0;
     for (const m of D.remedios) {
       if (!activo(m, d)) continue;
       if (m.frecuencia === 'semanal') {
+        if (!conSemanales) continue;
         const s = semanal(m, d);
         if (s.estado === 'espera') continue;
         rt++; if (s.estado === 'hecho') rh++;
@@ -217,6 +218,103 @@
     return h;
   };
 
+  /* ───────── Vista: Semana ───────── */
+  const lunes = d => addDays(d, -((parse(d).getDay() + 6) % 7));
+  const diaMes = s => fmt(s, { day: 'numeric', month: 'short' });
+  let semana = null;   // lunes de la semana que se mira (null = la actual)
+
+  /* Estado de un remedio semanal dentro de una semana de calendario. */
+  const semanalEnSemana = (m, dias, t) => {
+    const hecho = dias.find(d => isOn(d, m.id));
+    if (hecho) return { estado: 'hecho', fecha: hecho };
+    const validos = dias.filter(d => d <= t && activo(m, d));
+    if (!validos.length) return null;
+    const s = semanal(m, validos[validos.length - 1]);
+    if (s.estado === 'espera') return { estado: 'espera', proxima: s.proxima };
+    return { estado: dias[6] < t ? 'falto' : 'pendiente' };
+  };
+
+  const vistaSemana = () => {
+    const t = today(), actual = lunes(t), ini = semana || actual;
+    const dias = Array.from({ length: 7 }, (_, i) => addDays(ini, i));
+    const valido = d => d >= D.fechaReceta && d <= t;
+    const info = dias.map(d => (valido(d) ? cuenta(d, false) : null));
+    const vivos = info.filter(Boolean);
+    const suma = k => vivos.reduce((a, c) => a + c[k], 0);
+    const pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
+
+    const semanales = D.remedios.filter(m => m.frecuencia === 'semanal')
+      .map(m => [m, semanalEnSemana(m, dias, t)]).filter(([, s]) => s);
+    let rh = suma('rh'), rt = suma('rt');
+    for (const [, s] of semanales) {
+      if (s.estado === 'hecho') { rh++; rt++; } else if (s.estado === 'falto') rt++;
+    }
+    const ch = suma('ch'), ct = suma('ct');
+    const vasosDia = vivos.length ? suma('agua') / vivos.length : 0;
+    const litrosDia = (vasosDia * D.agua.mlPorVaso / 1000).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const conRemedios = vivos.filter(c => c.rt);
+    const completos = conRemedios.filter(c => c.rh === c.rt).length;
+
+    const titulo = ini === actual ? 'Esta semana' : ini === addDays(actual, -7) ? 'Semana pasada' : 'Semana';
+    const orbe = (tono, p, texto, sub, nombre) => `<figure>
+      <div class="orb orb--${tono}${p ? '' : ' is-empty'}" style="--fill:${Math.min(100, p)}%"><i class="liquid"></i><span class="orb-text"><b>${texto}</b><small>${sub}</small></span></div>
+      <figcaption>${nombre}</figcaption></figure>`;
+
+    const mini = (c, parte, total, tono, etiqueta) => (!c || !total)
+      ? `<span class="mini is-off" role="img" aria-label="${etiqueta}: sin datos"></span>`
+      : `<span class="mini mini--${tono}${parte >= total ? ' is-full' : ''}" style="--fill:${Math.min(100, parte / total * 100).toFixed(0)}%" role="img" aria-label="${etiqueta}: ${parte} de ${total}"><i></i>${ico('check')}</span>`;
+    const letras = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+    const cuadro = `<div class="week">
+      <span></span>${dias.map((d, i) => `<button class="wday${d === t ? ' is-today' : ''}" data-goto="${d}"${valido(d) ? '' : ' disabled'} aria-label="Ver ${largo(d)}"><b>${letras[i]}</b><small>${parse(d).getDate()}</small></button>`).join('')}
+      ${tile('lime', 'capsule')}${dias.map((d, i) => mini(info[i], info[i] && info[i].rh, info[i] && info[i].rt, 'lime', 'Remedios ' + corto(d))).join('')}
+      ${tile('glass', 'meal')}${dias.map((d, i) => mini(info[i], info[i] && info[i].ch, info[i] && info[i].ct, 'sun', 'Comidas ' + corto(d))).join('')}
+      ${tile('aqua', 'drop')}${dias.map((d, i) => mini(info[i], info[i] && info[i].agua, D.agua.vasos, 'aqua', 'Agua ' + corto(d))).join('')}
+    </div>
+    <p class="water-note">${conRemedios.length
+      ? `Días con todos tus remedios: <b>${completos} de ${conRemedios.length}</b> · toca un día para verlo`
+      : 'Todavía no hay días registrados en esta semana'}</p>`;
+
+    const filaSem = ([m, s]) => {
+      const [sub, chip] = s.estado === 'hecho' ? [`Registrada el ${corto(s.fecha)}`, '<span class="chip chip--lime">Lista</span>']
+        : s.estado === 'espera' ? [`Al día · próxima: ${corto(s.proxima)}`, '<span class="chip chip--lime">Al día</span>']
+        : s.estado === 'pendiente' ? ['Pendiente esta semana', '<span class="chip chip--silver">Pendiente</span>']
+        : ['Sin registro esta semana', '<span class="chip chip--silver">Sin registro</span>'];
+      return `<div class="row is-static">${tile(m.color, m.icono)}<span class="row-text"><b>${nombre(m)}</b><small>${sub}</small></span>${chip}</div>`;
+    };
+
+    const filaDia = m => {
+      let h = 0, n = 0;
+      for (const d of dias) {
+        if (!valido(d) || !activo(m, d)) continue;
+        for (const mom of cfg(m).momentos) { n++; if (isOn(d, checkId(m, mom))) h++; }
+      }
+      if (!n) return '';
+      return `<div class="row is-static">${tile(m.color, m.icono)}
+        <span class="row-text"><b>${nombre(m)}</b><small>${h} de ${plural(n, 'toma', 'tomas')}</small>
+          <span class="bar bar--slim"><i style="width:${h / n * 100}%"></i></span></span>
+        <span class="chip${h === n ? ' chip--lime' : ''}">${pct(h, n)}%</span></div>`;
+    };
+
+    const diarios = D.remedios.filter(m => m.frecuencia === 'diaria').map(filaDia).join('');
+
+    return `<h1 class="page-title">Tu <b>semana</b></h1>
+      <div class="datenav datenav--sky">
+        <button class="round" data-week="-1"${ini <= lunes(D.fechaReceta) ? ' disabled' : ''} aria-label="Semana anterior">${ico('left')}</button>
+        <button class="datelabel" data-week="0" title="Volver a esta semana">${titulo} · ${diaMes(ini)} – ${diaMes(dias[6])}</button>
+        <button class="round" data-week="1"${ini >= actual ? ' disabled' : ''} aria-label="Semana siguiente">${ico('right')}</button>
+      </div>
+      <div class="orbs orbs--sky">
+        ${orbe('lime', pct(rh, rt), pct(rh, rt) + '%', `${rh} de ${rt}`, 'Remedios')}
+        ${orbe('sun', pct(ch, ct), pct(ch, ct) + '%', `${ch} de ${ct}`, 'Comidas')}
+        ${orbe('aqua', vasosDia / D.agua.vasos * 100, litrosDia, 'litros al día', 'Agua')}
+      </div>
+      ${card('Día a día', `${diaMes(ini)} – ${diaMes(dias[6])}`, 'aqua', cuadro)}
+      ${semanales.length ? card('Dosis semanales', '', 'teal', semanales.map(filaSem).join('')) : ''}
+      ${diarios ? card('Por remedio', 'Tomas de la semana', 'lime', diarios) : ''}
+      <p class="foot">Cuenta solo los días que ya pasaron, desde el inicio del tratamiento.</p>`;
+  };
+
   /* ───────── Render ───────── */
   const orb = (id, parte, total, texto, sub) => {
     const el = $(id), p = total ? Math.min(1, parte / total) : 0;
@@ -240,7 +338,7 @@
   const render = popId => {
     $('#hero').hidden = tab !== 'hoy';
     document.querySelectorAll('.dock button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    view.innerHTML = tab === 'hoy' ? vistaHoy() : tab === 'remedios' ? vistaRemedios() : vistaPauta();
+    view.innerHTML = ({ hoy: vistaHoy, semana: vistaSemana, remedios: vistaRemedios, pauta: vistaPauta })[tab]();
     if (tab === 'hoy') hero();
     if (popId) {
       const b = view.querySelector(`.row[data-id="${popId}"] button.check`);
@@ -255,6 +353,15 @@
   /* ───────── Eventos ───────── */
   view.addEventListener('click', e => {
     const t = e.target;
+    const wk = t.closest('[data-week]');
+    if (wk) {
+      const paso = +wk.dataset.week, actual = lunes(today());
+      const nueva = paso ? addDays(semana || actual, 7 * paso) : actual;
+      semana = nueva >= actual ? null : nueva;
+      return render();
+    }
+    const go = t.closest('[data-goto]');
+    if (go) { day = go.dataset.goto; followToday = day === today(); return ir('hoy'); }
     const st = t.closest('[data-start]');
     if (st) { setMed(st.dataset.start, { inicio: tab === 'hoy' ? day : today() }); return render(); }
     const mo = t.closest('[data-more]');
@@ -284,7 +391,7 @@
     render();
   });
 
-  const TABS = ['hoy', 'remedios', 'pauta'];
+  const TABS = ['hoy', 'semana', 'remedios', 'pauta'];
   const delHash = () => location.hash.slice(1);
   window.addEventListener('hashchange', () => { const h = delHash(); if (TABS.includes(h) && h !== tab) ir(h); });
 

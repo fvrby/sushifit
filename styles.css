@@ -323,3 +323,54 @@ span.check { box-shadow: inset 0 -3px 6px rgba(10, 70, 0, .3); opacity: .8; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ───────── Semana ───────── */
+.orbs--sky, .datenav--sky { color: #fff; text-shadow: 0 1px 3px rgba(0, 40, 100, .6); }
+.datenav--sky { margin-top: 12px; }
+.orbs--sky .orb-text b { font-size: 23px; }
+
+.week { display: grid; grid-template-columns: 32px repeat(7, 1fr); gap: 10px 3px; align-items: center; justify-items: center; padding: 12px 10px 4px; }
+.week .tile { width: 30px; height: 30px; border-radius: 10px; }
+.week .tile .ico { width: 17px; height: 17px; }
+.wday {
+  display: grid; justify-items: center; width: 100%; max-width: 38px; padding: 4px 0 5px; border-radius: 12px; line-height: 1.15;
+  color: var(--ink); background: none; border: 1px solid transparent;
+}
+.wday b { font-size: 12.500px; font-weight: 700; color: var(--ink-soft); }
+.wday small { font-size: 15.500px; font-weight: 600; }
+.wday.is-today {
+  color: #fff; text-shadow: 0 1px 2px rgba(0, 50, 110, .7);
+  background: var(--gel-aqua); border-color: rgba(255,255,255,.9);
+  box-shadow: 0 2px 6px rgba(0, 70, 150, .4), inset 0 1px 0 rgba(255,255,255,.85);
+}
+.wday.is-today b { color: #fff; }
+.wday:disabled { opacity: .4; cursor: default; }
+
+/* Burbuja chica que se llena según el cumplimiento del día */
+.mini {
+  --c1: #c9f67f; --c2: #4fbf12;
+  position: relative; width: 100%; max-width: 32px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: #fff;
+  border: 1px solid rgba(255,255,255,.95);
+  background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.8), rgba(210,235,252,.6) 60%, rgba(125,190,238,.55));
+  box-shadow: inset 0 -3px 6px rgba(0, 80, 160, .22), 0 2px 4px rgba(0, 50, 110, .28);
+}
+.mini--sun  { --c1: #ffe27a; --c2: #ff9a1a; }
+.mini--aqua { --c1: #9be6ff; --c2: #1489e0; }
+.mini i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--fill, 0%); background: linear-gradient(180deg, var(--c1), var(--c2)); }
+.mini::after {
+  content: ""; position: absolute; left: 15%; right: 15%; top: 5%; height: 42%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.05));
+}
+.mini .ico { position: relative; z-index: 1; width: 16px; height: 16px; stroke-width: 3.200; opacity: 0; filter: drop-shadow(0 1px 1px rgba(0, 40, 60, .6)); }
+.mini.is-full .ico { opacity: 1; }
+.mini.is-off { background: none; box-shadow: none; border: 1.500px dashed rgba(10, 54, 87, .3); }
+.mini.is-off::after { display: none; }
+
+.bar--slim { display: block; height: 9px; margin-top: 5px; max-width: 220px; }
+.bar--slim i { min-width: 0; }
+.bar--slim i::after { display: none; }
+
+@media (max-width: 360px) {
+  .dock button { font-size: 11.500px; }
+  .week { grid-template-columns: 28px repeat(7, 1fr); gap: 8px 2px; padding-inline: 6px; }
+}
